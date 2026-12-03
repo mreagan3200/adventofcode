@@ -23,10 +23,12 @@ def countAllSquares(rows, cols, grid, coords):
     squares = 0
     max_right = cols - coords[1]
     max_down = rows - coords[0]
+    max_size = max(max_right, max_down)
     for r in range(0, max_down):
         for c in range(1, max_right):
-            if checkSquare(rows, cols, grid, (r, c), coords):
-                squares += 1
+            if r+c < max_size:
+                if checkSquare(rows, cols, grid, (r, c), coords):
+                    squares += 1
     return squares
 
 def part1():
