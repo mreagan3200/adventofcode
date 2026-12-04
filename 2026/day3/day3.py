@@ -1,7 +1,6 @@
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).parent
-print(PROJECT_DIR)
 input_file = PROJECT_DIR / 'input.txt'
 
 # returns true if coordinate is row and column is contained in the grid and is a tree
@@ -11,7 +10,7 @@ def isValid(rows, cols, coord, grid):
 # checks if grid contains a square with given slope (rise, run) and coordinate of top left corner
 def checkSquare(rows, cols, grid, slope, coords):
     new_coord = coords
-    for i in range(4):
+    for _ in range(4):
         new_coord = (new_coord[0] + slope[0], new_coord[1] + slope[1])
         if not(isValid(rows, cols, new_coord, grid)):
             return False

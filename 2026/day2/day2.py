@@ -1,7 +1,6 @@
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).parent
-print(PROJECT_DIR)
 input_file = PROJECT_DIR / 'input.txt'
 
 def part1():
